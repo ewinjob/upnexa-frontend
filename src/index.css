@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Iris & Lime: porcelain canvas, deep indigo ink, violet brand, electric lime action */
+  --color-paper: #f1f2fb;
+  --color-paper-deep: #e2e5f5;
+  --color-ink: #12143a;
+  --color-flame: #c9f24d;
+  --color-moss: #4a2fd8;
+  --color-butter: #ffc39a;
+  --color-mist: #d7dfff;
+  --color-berry: #dd2e5b;
+
+  --shadow-hard: 0 2px 4px rgba(18, 20, 58, 0.05), 0 24px 48px -20px rgba(18, 20, 58, 0.32);
+  --shadow-hard-sm: 0 1px 2px rgba(18, 20, 58, 0.04), 0 12px 28px -16px rgba(18, 20, 58, 0.26);
+  --shadow-hard-flame: 0 18px 38px -14px rgba(74, 47, 216, 0.5);
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-flame);
+  color: var(--color-ink);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.paper-texture {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(70rem 42rem at 112% -10%, rgba(74, 47, 216, 0.11), transparent 62%),
+    radial-gradient(54rem 34rem at -14% 2%, rgba(201, 242, 77, 0.26), transparent 58%),
+    radial-gradient(rgba(18, 20, 58, 0.06) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 22px 22px;
+}
+
+.dark-texture {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(70% 90% at 6% 0%, rgba(74, 47, 216, 0.6), transparent 62%),
+    radial-gradient(60% 80% at 100% 100%, rgba(201, 242, 77, 0.16), transparent 56%),
+    radial-gradient(rgba(241, 242, 251, 0.07) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 20px 20px;
+}
+
+/* ---------- Payment status overlay animations ---------- */
+
+@keyframes pay-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pay-card-in {
+  0% { opacity: 0; transform: translateY(22px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pay-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pay-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-8px) rotate(-3deg); }
+  30% { transform: translateX(7px) rotate(2.5deg); }
+  45% { transform: translateX(-6px) rotate(-2deg); }
+  60% { transform: translateX(4px) rotate(1.2deg); }
+  80% { transform: translateX(-2px) rotate(0); }
+}
+
+@keyframes pay-ring-out {
+  0% { transform: scale(0.6); opacity: 0.65; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+@keyframes pay-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pay-cross-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pay-confetti {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+}
+
+@keyframes pay-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pay-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.12); opacity: 0.15; }
+}
+
+@keyframes pay-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.pay-overlay {
+  animation: pay-overlay-in 0.25s ease-out both;
+}
+
+.pay-card {
+  animation: pay-card-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.pay-badge {
+  animation: pay-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+}
+
+.pay-badge-fail {
+  animation:
+    pay-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) both,
+    pay-shake 0.6s 0.28s ease-in-out both;
+}
+
+.pay-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid currentColor;
+  opacity: 0;
+  animation: pay-ring-out 1.5s ease-out infinite;
+}
+
+.pay-ring-late {
+  animation-delay: 0.5s;
+}
+
+.pay-check {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: pay-check-draw 0.5s 0.22s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.pay-cross {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: pay-cross-draw 0.3s 0.18s ease-out forwards;
+}
+
+.pay-cross-late {
+  animation-delay: 0.36s;
+}
+
+.pay-confetti-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  opacity: 0;
+  animation: pay-confetti 1.15s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.pay-spinner {
+  animation: pay-spin 0.95s linear infinite;
+}
+
+.pay-pulse {
+  animation: pay-pulse 1.6s ease-in-out infinite;
+}
+
+.pay-progress {
+  transform-origin: left center;
+  animation: pay-progress 2s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-float,
+  .animate-float-slow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
