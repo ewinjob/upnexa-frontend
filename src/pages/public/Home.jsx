@@ -381,7 +381,7 @@ function FeaturedProducts() {
 
         <div className="mt-9">
           {loading ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
               {[0, 1, 2, 3].map((item) => (
                 <ProductCardSkeleton key={item} />
               ))}
@@ -429,7 +429,7 @@ function FeaturedProducts() {
               </div>
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
               {products.map((product) => (
                 <ProductCard key={product._id} product={product} />
               ))}
